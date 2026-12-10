@@ -16,6 +16,7 @@
 * [Custom Commands](documentation/custom-commands.md)
 * [Models & Providers](documentation/models.md)
 * [Runner](documentation/runner.md)
+  * [Run the runner as a Windows service](documentation/windows-runner.md)
 * [CLI](documentation/cli.md)
   * [Installation](documentation/cli/installation.md)
   * [Configuration](documentation/cli/configuration.md)

@@ -13,4 +13,5 @@
 * [Credentials](workflowfiesta/credentials.md)
 * [Custom Commands](workflowfiesta/custom-commands.md)
 * [Models & Providers](workflowfiesta/models.md)
-* [Runner](workflowfiesta/runner.md)
+* [Runner](runner.md)
+  * [Run the runner as a Windows service](windows-runner.md)

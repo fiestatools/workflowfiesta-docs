@@ -13,6 +13,18 @@ Common issues with the WorkflowFiesta Runner and how to fix them.
 
 ***
 
+## Windows runner problems
+
+These checks apply to the [v0.11.9 Windows service setup using WinSW](../../documentation/windows-runner.md).
+
+| Symptom | What to check |
+| --- | --- |
+| The runner stops when the admin signs out | The desktop or console runner runs in that user’s session. Install the headless runner as a service and set its startup type to **Automatic**. |
+| Windows cannot start the service (error 1069) | Check **Services → WorkflowFiesta Runner → Properties → Log On**, the account credentials, and the **Log on as a service** right. |
+| The service starts but the runner stays offline | Run `Get-Service WorkflowFiestaRunner`. Check the wrapper logs under `C:\ProgramData\WorkflowFiesta\logs`, the service account’s runner credentials and API URL, and outbound HTTPS from that host. Credentials in the installing admin’s profile belong to a different identity. |
+| A workflow job reports `bash not found` | Install Git for Windows system-wide with Git Bash and restart the service. Python is required only if the job invokes it. |
+| SQL access works from the admin’s desktop but fails in a workflow | Use Windows integrated authentication in the job and check `SELECT ORIGINAL_LOGIN()` on the target database. If login fails, have the DBA check which Windows identity was rejected. If login succeeds but a read fails, check that identity’s permissions on the database and table. |
+
 ## Runner shows as Offline or Never Connected
 
 **Cause:** The runner process isn't running, or it can't reach WorkflowFiesta's servers.

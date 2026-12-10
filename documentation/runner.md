@@ -61,8 +61,9 @@ chmod +x wf-runner
 {% endtab %}
 
 {% tab title="Windows" %}
-1. Download the Runner `.exe` from the WorkflowFiesta releases page
-2. Run the installer and paste your registration code
+For a Windows x64 desktop, download `workflowfiesta-runner-windows-amd64-gui.exe` from the [runner releases](https://github.com/fiestatools/workflowfiesta-runner/releases), launch the app, and enter the one-time registration code in the setup wizard.
+
+For a server that needs to run at boot under a selected account, follow [Run the runner as a Windows service](windows-runner.md).
 {% endtab %}
 {% endtabs %}
 
